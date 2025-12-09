@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistem Pelayanan Kerumahtanggaan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background:#f8f9fa; }
+    .navbar { margin-bottom:20px; }
+    footer { margin-top:40px; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-dark bg-primary">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1">Sistem Pelayanan Kerumahtanggaan</span>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Dashboard Ketersediaan -->
+    <h3>Dashboard Ketersediaan Ruang Rapat</h3>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Tanggal</th>
+          <th>Waktu Mulai</th>
+          <th>Waktu Selesai</th>
+          <th>Ruangan</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="tabel-ketersediaan">
+        <!-- Data akan diisi otomatis lewat script -->
+      </tbody>
+    </table>
+
+    <hr class="my-5">
+
+    <!-- Form Booking Ruang Rapat -->
+    <h3>Form Booking Ruang Rapat</h3>
+    <form method="POST" action="https://https://script.google.com/macros/s/AKfycbw5dHErWDKqcXxLAjdDQSJhH7kD8LiOoNXcl2V502p7Ty7h8E0lXJUlseQJHTwYuKtL/exec">
+      <div class="mb-3">
+        <label class="form-label">Tanggal Rapat</label>
+        <input type="date" name="tanggal" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Waktu Rapat</label>
+        <div class="row">
+          <div class="col">
+            <input type="time" name="waktu_mulai" class="form-control" required>
+            <small class="form-text text-muted">Mulai</small>
+          </div>
+          <div class="col">
+            <input type="time" name="waktu_selesai" class="form-control" required>
+            <small class="form-text text-muted">Selesai</small>
+          </div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Ruangan</label>
+        <select name="ruangan" class="form-select" required>
+          <option>Gedung Kusuma - Ruang Barus</option>
+          <option>Gedung Kusuma - Ruang Haru</option>
+          <option>Gedung Kusuma - Ruang Deli</option>
+          <option>Gedung Kusuma - Ruang Pagaruyung</option>
+          <option>Gedung Widya - Ruang Paramudita</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Seksi</label>
+        <select name="seksi" class="form-select" required>
+          <option>Subbagian Umum</option>
+          <option>Seksi Penindakan dan Penyidikan</option>
+          <option>Seksi Administrasi Manifest</option>
+          <option>Seksi Perbendaharaan</option>
+          <option>Seksi Pelayanan Kepabeanan dan Cukai I</option>
+          <option>Seksi Pelayanan Kepabeanan dan Cukai II</option>
+          <option>Seksi Pelayanan Kepabeanan dan Cukai III</option>
+          <option>Seksi Pelayanan Kepabeanan dan Cukai IV</option>
+          <option>Seksi Pelayanan Kepabeanan dan Cukai V</option>
+          <option>Seksi Pelayanan Kepabeanan dan Cukai VI</option>
+          <option>Seksi Penyuluhan dan Layanan Informasi</option>
+          <option>Seksi Kepatuhan Internal</option>
+          <option>Seksi Pengolahan Data dan Administrasi Dokumen</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">PIC Acara</label>
+        <input type="text" name="pic" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Agenda</label>
+        <input type="text" name="agenda" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Fasilitas yang diperlukan</label>
+        <div class="form-check"><input class="form-check-input" type="checkbox" name="fasilitas" value="Proyektor"><label class="form-check-label">Proyektor</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" name="fasilitas" value="Laptop"><label class="form-check-label">Laptop</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" name="fasilitas" value="Sound System"><label class="form-check-label">Sound System</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" name="fasilitas" value="Kabel HDMI"><label class="form-check-label">Kabel HDMI</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" name="fasilitas" value="Kabel LAN"><label class="form-check-label">Kabel LAN</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" name="fasilitas" value="Lainnya"><label class="form-check-label">Keperluan lain:</label><input type="text" name="fasilitas_lain" class="form-control mt-1" placeholder="Tuliskan keperluan lain"></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Perlu Konsumsi?</label>
+        <select name="konsumsi" class="form-select" required>
+          <option>Tidak</option>
+          <option>Ya - Makanan Berat</option>
+          <option>Ya - Makanan Ringan</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Jumlah Peserta</label>
+        <input type="number" name="peserta" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Jenis Rapat</label>
+        <select name="jenis_rapat" class="form-select" required>
+          <option>Internal</option>
+          <option>Eksternal</option>
+          <option>Gabungan</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Booking Ruang Rapat</button>
+    </form>
+
+    <hr class="my-5">
+
+    <!-- Form Permintaan ATK Urgent -->
+    <h3>Form Permintaan ATK Urgent</h3>
+    <form method="POST" action="https://https://script.google.com/macros/s/AKfycbw5dHErWDKqcXxLAjdDQSJhH7kD8LiOoNXcl2V502p7Ty7h8E0lXJUlseQJHTwYuKtL/exec">
+      <div class="mb-3">
+        <label class="form-label">Nama Pemohon</label>
+        <input type="text" name="nama" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Seksi</label>
+        <select name="seksi_atk" class="form-select" required>
+          <option>Subbagian Umum</option>
+          <option>Seksi Penindakan dan Penyidikan</option>
+          <option>Seksi Administrasi Manifest</option>
+          <option>Seksi Perbendaharaan</option>
+          <option>Seksi Pelayanan Kepabeanan dan Cukai I</option>
+          <option>Seksi Pelayanan Kepabeanan dan Cukai II</option>
+          <option>Seksi Pelayanan Kepabeanan dan Cukai III</option>
+          <option>Seksi Pelayanan Kepabeanan dan Cukai IV</option>
+          <option>Seksi Pelayanan Kepabeanan dan Cukai V</option>
+          <option>Seksi Pelayanan Kepabeanan dan Cukai VI</option>
+          <option>Seksi Penyuluhan dan Layanan Informasi</option>
+          <option>Seksi Kepatuhan Internal</option>
+          <option>Seksi Pengolahan Data dan Administrasi Dokumen</option>
+        </select>
+      </div>
+      <div class="mb-3">
+         <label class="form-label">Jenis ATK</label>
+        <input type="text" name="jenis_atk" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="
+ <label class="form-label">Jumlah Kebutuhan</label>
+        <input type="number" name="jumlah_atk" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Waktu Pengambilan</label>
+        <input type="datetime-local" name="waktu_pengambilan" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-success">Ajukan Permintaan ATK</button>
+    </form>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-white text-center p-3 mt-4">
+    © 2025 Seksi Umum KPPBC TMP Belawan
+  </footer>
+
+  <script>
+    // Demo data slot waktu
+    const slots = ["08:00 - 09:00","09:00 - 10:00","10:00 - 11:00","13:00 - 14:00","14:00 - 15:00"];
+    const tbody = document.getElementById("tabel-ketersediaan");
+    const ruanganSelect = document.getElementById("ruangan");
+    const tanggalInput = document.getElementById("tanggal");
+
+    function renderTable(){
+      tbody.innerHTML = "";
+      slots.forEach(slot=>{
+        const tr =
